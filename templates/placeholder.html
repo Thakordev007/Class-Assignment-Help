@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} | Class Assignment Help{% endblock %}
+
+{% block content %}
+<section class="section-space">
+  <div class="container text-center placeholder-page">
+    <span class="eyebrow">COMING SOON</span>
+    <h1>{{ title }}</h1>
+    <p>{{ message }}</p>
+    <a href="{% url 'content:home' %}" class="btn-main">Back to Home</a>
+  </div>
+</section>
+{% endblock %}

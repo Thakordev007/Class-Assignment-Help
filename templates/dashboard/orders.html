@@ -1,0 +1,11 @@
+{% extends "dashboard/layout.html" %}
+{% block page_title %}Orders{% endblock %}
+{% block dash_content %}
+<div class="panel-title"><h1>Orders</h1><p>All assignment orders submitted by customers.</p></div>
+<div class="pills">
+  {% for value, label in filters %}
+  <a href="{% if value %}?status={{ value }}{% else %}{% url 'dashboard:orders' %}{% endif %}" class="{% if value == current %}active{% endif %}">{{ label }}</a>
+  {% endfor %}
+</div>
+<div class="panel-card">{% include "dashboard/orders_table.html" %}</div>
+{% endblock %}

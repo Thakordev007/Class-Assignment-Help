@@ -1,0 +1,27 @@
+
+{% extends "dashboard/user_layout.html" %}
+
+{% block page_title %}Submit Assignment{% endblock %}
+
+{% block dash_content %}
+
+<div class="mb-4">
+    <h2>Submit Assignment</h2>
+    <p class="text-muted">
+        Share your assignment requirements with us.
+    </p>
+</div>
+
+<div class="auth-card auth-card-wide">
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        {% include "partials/form_fields.html" %}
+
+        <button class="btn-main border-0" type="submit">
+            Submit Assignment
+        </button>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "dashboard/layout.html" %}
+{% block page_title %}Customers{% endblock %}
+{% block dash_content %}
+<div class="panel-title"><h1>Customers</h1><p>People who registered on the website.</p></div>
+<div class="panel-card">
+  {% if customers %}
+  <div class="table-responsive">
+    <table class="table panel-table js-filter">
+      <thead><tr><th>Name</th><th>Email</th><th>Contact</th><th>Orders</th><th>Joined</th></tr></thead>
+      <tbody>
+      {% for c in customers %}
+        <tr>
+          <td><span class="d-inline-flex align-items-center gap-2"><span class="avatar" style="width:32px;height:32px;font-size:13px">{{ c.name|slice:":1"|upper }}</span>{{ c.name }}</span></td>
+          <td>{{ c.email }}</td><td>{{ c.contact_number|default:"-" }}</td><td>{{ c.order_count }}</td><td>{{ c.date_joined|date:"d M Y" }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="empty">No customers yet.</p>{% endif %}
+</div>
+{% endblock %}

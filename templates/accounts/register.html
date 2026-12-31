@@ -1,0 +1,14 @@
+{% extends "auth_base.html" %}
+{% block title %}Register | Class Assignment Help{% endblock %}
+{% block side_title %}Your academic journey starts here{% endblock %}
+{% block side_text %}Create an account to submit assignments and follow their progress.{% endblock %}
+{% block form_content %}
+<h1>Create your account</h1>
+<p class="auth-sub">It only takes a minute.</p>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% include "partials/auth_fields.html" %}
+  <button class="btn-panel" type="submit">Register <i class="bi bi-arrow-right"></i></button>
+</form>
+<p class="auth-switch">Already have an account? <a href="{% url 'accounts:login' %}">Login</a></p>
+{% endblock %}

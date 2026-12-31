@@ -1,0 +1,15 @@
+{% extends "auth_base.html" %}
+{% block title %}Login | Class Assignment Help{% endblock %}
+{% block side_title %}Welcome back!{% endblock %}
+{% block side_text %}Login to manage your assignments and track your orders.{% endblock %}
+{% block form_content %}
+<h1>Hello, welcome back</h1>
+<p class="auth-sub">Login with your email and password.</p>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% include "partials/auth_fields.html" %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="btn-panel" type="submit">Login <i class="bi bi-arrow-right"></i></button>
+</form>
+<p class="auth-switch">Don't have an account? <a href="{% url 'accounts:register' %}">Create account</a></p>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "dashboard/user_layout.html" %}
+
+{% block page_title %}My Profile{% endblock %}
+
+{% block dash_content %}
+
+<div>
+    <h2>My Profile</h2>
+    <p>View your account information.</p>
+</div>
+
+<div class="dashboard-content-card">
+    <h5 class="fw-bold mb-3">Personal Information</h5>
+
+    <div class="profile-details">
+        <p><strong>Name:</strong> {{ user.name }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Contact:</strong> {{ user.contact_number|default:"-" }}</p>
+    </div>
+
+    
+</div>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{% if orders %}
+<div class="table-responsive">
+  <table class="table panel-table js-filter">
+    <thead><tr><th class="d-none d-sm-table-cell">#</th><th>Title</th><th>Customer</th><th class="d-none d-sm-table-cell">Deadline</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for order in orders %}
+      <tr>
+        <td class="d-none d-sm-table-cell">{{ order.id }}</td><td>{{ order.title }}</td><td>{{ order.customer.name }}</td>
+        <td class="d-none d-sm-table-cell">{{ order.deadline|date:"d M Y" }}</td>
+        <td><span class="status status-{{ order.status }}">{{ order.get_status_display }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}<p class="empty">No orders yet.</p>{% endif %}

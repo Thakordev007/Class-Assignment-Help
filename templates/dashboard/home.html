@@ -1,0 +1,63 @@
+{% extends "dashboard/layout.html" %}
+{% block page_title %}Dashboard{% endblock %}
+{% block dash_content %}
+<div class="panel-title">
+  <h1>{{ greeting }}, {{ user.name }}</h1>
+  <p>Here's what's happening with your orders today.</p>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-6 col-xl-3"><div class="panel-card stat-card"><div><small>Customers</small><strong>{{ total_customers }}</strong><em>+{{ new_customers }} this week</em></div><span class="stat-icon tone-teal"><i class="bi bi-people"></i></span></div></div>
+  <div class="col-6 col-xl-3"><div class="panel-card stat-card"><div><small>Total orders</small><strong>{{ total_orders }}</strong><em>+{{ new_orders }} this week</em></div><span class="stat-icon tone-coral"><i class="bi bi-bag-check"></i></span></div></div>
+  <div class="col-6 col-xl-3"><div class="panel-card stat-card"><div><small>Pending</small><strong>{{ pending_orders }}</strong><em>Waiting to start</em></div><span class="stat-icon tone-amber"><i class="bi bi-hourglass-split"></i></span></div></div>
+  <div class="col-6 col-xl-3"><div class="panel-card stat-card"><div><small>Completed</small><strong>{{ completed_orders }}</strong><em>Delivered</em></div><span class="stat-icon tone-green"><i class="bi bi-check2-circle"></i></span></div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-7">
+    <div class="panel-card">
+      <h2>Orders in the last 7 days</h2>
+      <div class="bars">
+        {% for d in chart_days %}
+        <div class="bar-col" title="{{ d.date }}: {{ d.count }} orders">
+          <b>{{ d.count }}</b>
+          <div class="bar" style="height: {{ d.pct }}%"></div>
+          <span>{{ d.label }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="panel-card">
+      <h2>Orders by status</h2>
+      <div class="donut-wrap">
+        <div class="donut" data-total="{{ total_orders }}" style="background: {{ donut }}"></div>
+        <ul class="legend">
+          {% for s in status_stats %}<li><i style="background: {{ s.color }}"></i>{{ s.label }}<b>{{ s.count }}</b></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-xl-8">
+    <div class="panel-card">
+      <h2>Recent orders</h2>
+      {% include "dashboard/orders_table.html" with orders=recent_orders %}
+    </div>
+  </div>
+  <div class="col-xl-4">
+    <div class="panel-card">
+      <h2>New customers</h2>
+      {% for c in recent_customers %}
+      <div class="person js-filter-item">
+        <span class="avatar">{{ c.name|slice:":1"|upper }}</span>
+        <div><b>{{ c.name }}</b><small>{{ c.email }}</small></div>
+      </div>
+      {% empty %}<p class="empty">No customers yet.</p>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

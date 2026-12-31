@@ -25,15 +25,21 @@
         </p>
 
         <div class="d-flex flex-wrap gap-3 mt-4">
-          <a href="#services" class="btn-main">
-            Explore Services <i class="bi bi-arrow-right"></i>
-          </a>
+  <a href="{% url 'orders:submit' %}" class="btn-main">
+    Place an Order <i class="bi bi-arrow-right"></i>
+  </a>
 
-          <a href="#how-it-works" class="btn-outline-main">
-            <i class="bi bi-play-circle"></i>
-            How It Works
-          </a>
-        </div>
+  <a href="{% url 'content:services' %}" class="btn-outline-main">
+    <i class="bi bi-grid"></i>
+    Explore Services
+  </a>
+</div>
+
+<p class="hero-account-links mt-4">
+  New here?
+  <a href="{% url 'accounts:register' %}">Register</a> or
+  <a href="{% url 'accounts:login' %}">Login</a>
+</p>
 
 
       </div>
@@ -57,7 +63,7 @@
           <div class="service-icon"><i class="bi bi-journal-text"></i></div>
           <h4>Assignment Help</h4>
           <p>Get expert guidance with your assignments and coursework.</p>
-          <a href="#contact">Learn More <i class="bi bi-arrow-right"></i></a>
+          <a href="{% url 'content:services' %}">Learn More <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
 
@@ -66,7 +72,7 @@
           <div class="service-icon"><i class="bi bi-code-slash"></i></div>
           <h4>Programming Help</h4>
           <p>Understand coding concepts and improve your programming skills.</p>
-          <a href="#contact">Learn More <i class="bi bi-arrow-right"></i></a>
+          <a href="{% url 'content:services' %}">Learn More <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
 
@@ -75,7 +81,7 @@
           <div class="service-icon"><i class="bi bi-laptop"></i></div>
           <h4>Project Assistance</h4>
           <p>Build and complete your academic projects with confidence.</p>
-          <a href="#contact">Learn More <i class="bi bi-arrow-right"></i></a>
+          <a href="{% url 'content:services' %}">Learn More <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
 
@@ -84,7 +90,7 @@
           <div class="service-icon"><i class="bi bi-search"></i></div>
           <h4>Research Support</h4>
           <p>Get help with research, documentation and academic writing.</p>
-          <a href="#contact">Learn More <i class="bi bi-arrow-right"></i></a>
+          <a href="{% url 'content:services' %}">Learn More <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
     </div>
@@ -191,6 +197,71 @@
             simple and clear."</p>
           <h5>Student Feedback</h5>
           <small>Class Assignment Help</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PRICING CTA -->
+<section class="pricing-cta" id="pricing">
+  <div class="container">
+    <div class="pricing-cta-box">
+      <div>
+        <span class="eyebrow">PRICING</span>
+        <h2>Check the Cost Before You Order</h2>
+        <p>See our pricing and choose the support that fits your assignment.</p>
+      </div>
+      <a href="{% url 'content:pricing' %}" class="btn-coral">View Pricing <i class="bi bi-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ PREVIEW -->
+<section class="section-space" id="faq">
+  <div class="container">
+    <div class="section-heading text-center">
+      <span class="eyebrow">FAQ</span>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+
+    <div class="row justify-content-center mt-4">
+      <div class="col-lg-8">
+        <div class="accordion faq-accordion" id="faqList">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                How do I place an order?
+              </button>
+            </h3>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqList">
+              <div class="accordion-body">Choose a service, submit your requirements and complete the payment.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                Can I upload my assignment files?
+              </button>
+            </h3>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqList">
+              <div class="accordion-body">Yes, you can attach your requirements while submitting the order.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                How can I track my request?
+              </button>
+            </h3>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqList">
+              <div class="accordion-body">Log in to your account to follow the status of your orders.</div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+          <a href="{% url 'content:faq' %}" class="btn-outline-dark-main">View All FAQs</a>
         </div>
       </div>
     </div>

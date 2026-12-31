@@ -1,0 +1,13 @@
+{% for error in form.non_field_errors %}<div class="alert alert-danger py-2">{{ error }}</div>{% endfor %}
+{% for field in form %}
+<div class="mb-3">
+  <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+  <div class="input-group">
+    <span class="input-group-text"><i class="bi {% if field.name == 'name' %}bi-person{% elif field.name == 'email' or field.name == 'username' %}bi-envelope{% elif field.name == 'contact_number' %}bi-telephone{% else %}bi-lock{% endif %}"></i></span>
+    {{ field }}
+    {% if field.field.widget.input_type == 'password' %}<button class="input-group-text toggle-pass" type="button" aria-label="Show password"><i class="bi bi-eye"></i></button>{% endif %}
+  </div>
+  {% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+  {% if field.name == 'password1' and field.help_text %}<div class="form-text">{{ field.help_text|safe }}</div>{% endif %}
+</div>
+{% endfor %}

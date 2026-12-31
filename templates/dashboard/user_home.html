@@ -1,0 +1,237 @@
+
+{% extends "dashboard/user_layout.html" %}
+
+{% block page_title %}Student Dashboard{% endblock %}
+
+{% block dash_content %}
+
+<div class="panel-title">
+
+    <h1>Welcome, {{ user.name|default:user.email }}!</h1>
+
+    <p>Manage your assignments and track your order progress.</p>
+
+</div>
+
+<!-- Statistics Cards -->
+
+<div class="row g-3 mb-4">
+
+    <div class="col-6 col-xl-3">
+        <div class="panel-card stat-card">
+
+            <div>
+                <small>Total Orders</small>
+                <strong>{{ total_orders }}</strong>
+                <em>All assignments</em>
+            </div>
+
+            <span class="stat-icon tone-teal">
+                <i class="bi bi-journal-text"></i>
+            </span>
+
+        </div>
+    </div>
+
+    <div class="col-6 col-xl-3">
+        <div class="panel-card stat-card">
+
+            <div>
+                <small>Pending</small>
+                <strong>{{ pending_orders }}</strong>
+                <em>Waiting to start</em>
+            </div>
+
+            <span class="stat-icon tone-amber">
+                <i class="bi bi-hourglass-split"></i>
+            </span>
+
+        </div>
+    </div>
+
+    <div class="col-6 col-xl-3">
+        <div class="panel-card stat-card">
+
+            <div>
+                <small>In Progress</small>
+                <strong>{{ progress_orders }}</strong>
+                <em>Currently working</em>
+            </div>
+
+            <span class="stat-icon tone-coral">
+                <i class="bi bi-arrow-repeat"></i>
+            </span>
+
+        </div>
+    </div>
+
+    <div class="col-6 col-xl-3">
+        <div class="panel-card stat-card">
+
+            <div>
+                <small>Completed</small>
+                <strong>{{ completed_orders }}</strong>
+                <em>Successfully delivered</em>
+            </div>
+
+            <span class="stat-icon tone-green">
+                <i class="bi bi-check2-circle"></i>
+            </span>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Quick Actions -->
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-6">
+
+        <div class="panel-card">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <span class="stat-icon tone-coral">
+                    <i class="bi bi-cloud-arrow-up"></i>
+                </span>
+
+                <div>
+                    <h2 class="mb-1">Submit New Assignment</h2>
+                    <p class="text-muted mb-0">
+                        Upload your assignment requirements.
+                    </p>
+                </div>
+
+            </div>
+
+            <a href="{% url 'orders:submit' %}"
+               class="btn-panel mt-3">
+                Submit Assignment
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="panel-card">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <span class="stat-icon tone-teal">
+                    <i class="bi bi-person-circle"></i>
+                </span>
+
+                <div>
+                    <h2 class="mb-1">My Profile</h2>
+                    <p class="text-muted mb-0">
+                        View your account information.
+                    </p>
+                </div>
+
+            </div>
+
+            <a href="{% url 'accounts:my_account' %}"
+               class="btn-panel mt-3">
+                View Profile
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Recent Orders -->
+
+<div class="panel-card">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h2 class="mb-0">Recent Orders</h2>
+
+        <a href="{% url 'orders:my_orders' %}"
+           class="text-decoration-none fw-bold"
+           style="color:#0c7a75;">
+
+            View All
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+    {% if recent_orders %}
+
+    <div class="table-responsive">
+
+        <table class="table panel-table js-filter">
+
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Assignment</th>
+                    <th>Subject</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for order in recent_orders %}
+
+                <tr>
+
+                    <td>#{{ order.id }}</td>
+
+                    <td>{{ order.title }}</td>
+
+                    <td>{{ order.subject }}</td>
+
+                    <td>{{ order.deadline|date:"d M Y" }}</td>
+
+                    <td>
+                        <span class="status status-{{ order.status }}">
+                            {{ order.get_status_display }}
+                        </span>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="text-center py-5">
+
+        <i class="bi bi-folder2-open display-4 text-muted"></i>
+
+        <h5 class="mt-3">No Assignments Yet</h5>
+
+        <p class="text-muted">
+            You haven't submitted any assignments.
+        </p>
+
+        <a href="{% url 'orders:submit' %}" class="btn-panel">
+            Submit Your First Assignment
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

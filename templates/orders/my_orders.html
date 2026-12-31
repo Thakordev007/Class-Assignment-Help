@@ -1,0 +1,107 @@
+
+{% extends "dashboard/user_layout.html" %}
+
+{% block page_title %}My Orders{% endblock %}
+
+{% block dash_content %}
+
+<!-- Page Heading -->
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+        <h2>My Orders</h2>
+        <p class="text-muted mb-0">
+            Track your submitted assignments and order progress.
+        </p>
+    </div>
+
+    <a href="{% url 'orders:submit' %}"
+       data-dashboard-link
+       class="btn-main">
+        <i class="bi bi-plus-circle"></i>
+        New Order
+    </a>
+</div>
+
+<!-- Orders Content -->
+<div class="dashboard-content-card">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h5 class="fw-bold mb-0">All Orders</h5>
+
+        <span class="text-muted small">
+            Total: {{ orders|length }}
+        </span>
+    </div>
+
+    {% if orders %}
+
+    <div class="table-responsive">
+        <table class="table panel-table align-middle js-filter">
+
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Assignment Title</th>
+                    <th>Subject</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>
+                        <strong>#{{ order.id }}</strong>
+                    </td>
+
+                    <td>{{ order.title }}</td>
+
+                    <td>{{ order.subject }}</td>
+
+                    <td>{{ order.deadline|date:"d M Y" }}</td>
+
+                    <td>
+                        <span class="status status-{{ order.status }}">
+                            {{ order.get_status_display }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+
+    <!-- Empty Orders -->
+    <div class="text-center py-5">
+
+        <div class="mb-3">
+            <i class="bi bi-folder2-open"
+               style="font-size: 55px; color: #89999a;">
+            </i>
+        </div>
+
+        <h5 class="fw-bold">No Orders Yet</h5>
+
+        <p class="text-muted mb-4">
+            You haven't submitted any assignments yet.
+            Start by submitting your first assignment.
+        </p>
+
+        <a href="{% url 'orders:submit' %}"
+           data-dashboard-link
+           class="btn-main">
+            <i class="bi bi-plus-circle"></i>
+            Submit Assignment
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

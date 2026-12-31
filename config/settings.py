@@ -15,6 +15,10 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+import django
+from django.contrib.messages import constants as message_constants
+from django.core.exceptions import ImproperlyConfigured
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -24,12 +28,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
 load_dotenv(BASE_DIR / ".env")
-SECRET_KEY = os.getenv("SECRET_KEY", "dev-only-change-me")
+SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:
+    raise ImproperlyConfigured("SECRET_KEY is missing. Copy .env.example to .env and set it.")
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv("DEBUG", "True") == "True"
+DEBUG = os.getenv("DEBUG", "False") == "True"
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [h.strip() for h in os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()]
 
 
 # Application definition
@@ -125,19 +130,47 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 
 
 # Email
-# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
 
 STATICFILES_DIRS = [BASE_DIR / 'static']
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 AUTH_USER_MODEL = 'accounts.Customer'
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+# Authentication
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "accounts:my_account"
+LOGOUT_REDIRECT_URL = "content:home"
+MESSAGE_TAGS = {message_constants.ERROR: "danger"}
+
+# Email (console backend prints emails in the terminal during development)
+EMAIL_BACKEND_PATH = os.getenv("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
+EMAIL_OPTIONS = {
+    "host": os.getenv("EMAIL_HOST", "smtp.gmail.com"),
+    "port": int(os.getenv("EMAIL_PORT", "587")),
+    "username": os.getenv("EMAIL_HOST_USER", ""),
+    "password": os.getenv("EMAIL_HOST_PASSWORD", ""),
+    "use_tls": os.getenv("EMAIL_USE_TLS", "True") == "True",
+}
+IS_SMTP = EMAIL_BACKEND_PATH.endswith("smtp.EmailBackend")
+
+if django.VERSION >= (6, 1):
+    # Django 6.1+ uses MAILERS
+    MAILERS = {"default": {"BACKEND": EMAIL_BACKEND_PATH}}
+    if IS_SMTP:
+        MAILERS["default"]["OPTIONS"] = EMAIL_OPTIONS
+else:
+    EMAIL_BACKEND = EMAIL_BACKEND_PATH
+    EMAIL_HOST = EMAIL_OPTIONS["host"]
+    EMAIL_PORT = EMAIL_OPTIONS["port"]
+    EMAIL_HOST_USER = EMAIL_OPTIONS["username"]
+    EMAIL_HOST_PASSWORD = EMAIL_OPTIONS["password"]
+    EMAIL_USE_TLS = EMAIL_OPTIONS["use_tls"]
+
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "Class Assignment Help <info@classassignmenthelp.com>")
